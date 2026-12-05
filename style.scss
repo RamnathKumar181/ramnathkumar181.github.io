@@ -190,18 +190,37 @@ img { max-width: 100%; }
 /* ------------------------------------------------------------------ */
 
 .intro {
-  display: flow-root;
+  display: flow-root;          /* contains the floated photo */
   padding: 3rem 0 1rem;
   animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
   p { margin: 0 0 1.1rem; }
   @include mobile { padding-top: 1.5rem; }
 }
+.intro .hero-title { margin-bottom: 1.5rem; }
 
-.intro-aside {
+/* Photo floats right; the bio wraps around it and flows full-width below. */
+.hero-aside {
   float: right;
-  display: flex; flex-direction: column; align-items: center; gap: 1.25rem;
-  margin: .5rem 0 1.5rem 2.75rem;
-  @include mobile { float: none; align-items: flex-start; margin: 0 0 1.5rem; }
+  width: 280px;
+  margin: .35rem 0 1.25rem 3rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+  @media screen and (max-width: 900px) { width: 220px; margin-left: 2rem; }
+  @include mobile {
+    float: none; width: auto;
+    margin: 0 0 1.75rem;
+  }
+}
+
+.chips {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin: .25rem 0 0; padding: 0; list-style: none;
+  li {
+    padding: .32rem .8rem;
+    font-size: .88rem; font-weight: 500;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border-radius: 999px;
+  }
 }
 
 .eyebrow {
@@ -240,8 +259,8 @@ img { max-width: 100%; }
 
 .hero-photo {
   position: relative;
-  width: 240px; height: 240px;
-  @include mobile { width: 160px; height: 160px; }
+  width: 100%; aspect-ratio: 1;
+  @include mobile { width: 190px; }
   &::before {
     content: "";
     position: absolute; inset: -10px;
@@ -359,10 +378,12 @@ img { max-width: 100%; }
   /* diagram always sits to the left of the text, shrinking on small screens */
   grid-template-columns: clamp(104px, 31%, 270px) minmax(0, 1fr);
   gap: clamp(.8rem, 2.5vw, 1.4rem);
-  align-items: start;
+  align-items: stretch;   /* diagram panel spans the full height of the text */
 }
 @include mobile {
   .paper { padding: .95rem 1rem 1rem; }
+  .paper.has-thumb { grid-template-columns: minmax(0, 1fr); }
+  .paper.has-thumb .paper-thumb { max-height: none; aspect-ratio: 16 / 10; }
   .paper.has-thumb .paper-title { font-size: 1.02rem; margin-top: .25rem; }
   .paper.has-thumb .paper-authors, .paper.has-thumb .paper-venue { font-size: .84rem; }
 }
@@ -374,7 +395,11 @@ img { max-width: 100%; }
   background: #fdfbf5;
   overflow: hidden;
   cursor: zoom-in;
-  img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+  /* fill the card's height; the diagram stays centred and never overflows */
+  display: flex; align-items: center; justify-content: center;
+  align-self: stretch;
+  max-height: 260px;
+  img { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: contain; transition: transform .35s ease; }
   &:hover img { transform: scale(1.04); }
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
