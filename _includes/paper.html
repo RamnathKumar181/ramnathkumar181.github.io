@@ -1,0 +1,7 @@
+<article class="paper">
+  {% if include.paper.badges %}<div class="paper-badges abbr">{{ include.paper.badges }}</div>{% endif %}
+  <h3 class="paper-title">{{ include.paper.title }}</h3>
+  <div class="paper-authors">{{ include.paper.authors }}</div>
+  {% if include.paper.periodical %}<div class="paper-venue">{{ include.paper.periodical }}</div>{% endif %}
+  {% if include.paper.links %}<div class="paper-links">{{ include.paper.links }}</div>{% endif %}
+</article>
