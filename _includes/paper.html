@@ -1,7 +1,26 @@
-<article class="paper">
-  {% if include.paper.badges %}<div class="paper-badges abbr">{{ include.paper.badges }}</div>{% endif %}
-  <h3 class="paper-title">{{ include.paper.title }}</h3>
-  <div class="paper-authors">{{ include.paper.authors }}</div>
-  {% if include.paper.periodical %}<div class="paper-venue">{{ include.paper.periodical }}</div>{% endif %}
-  {% if include.paper.links %}<div class="paper-links">{{ include.paper.links }}</div>{% endif %}
+{% assign p = include.paper %}
+{% assign pid = p.slug | append: include.prefix %}
+<article class="paper{% if p.thumb %} has-thumb{% endif %}">
+  {% if p.thumb %}
+  <button class="paper-thumb" type="button" data-zoom="{{ site.baseurl }}{{ p.thumb }}" aria-label="Enlarge overview figure for {{ p.title | escape }}">
+    <img src="{{ site.baseurl }}{{ p.thumb }}" alt="Overview diagram of {{ p.title | escape }}" width="960" height="600" loading="lazy">
+  </button>
+  {% endif %}
+  <div class="paper-body">
+    {% if p.badges %}<div class="paper-badges abbr">{{ p.badges }}</div>{% endif %}
+    <h3 class="paper-title">{{ p.title }}</h3>
+    <div class="paper-authors">{{ p.authors }}</div>
+    {% if p.periodical %}<div class="paper-venue">{{ p.periodical }}</div>{% endif %}
+    {% if p.patent %}<div class="paper-patent"><span class="patent-tag">Patent</span> <span>{{ p.patent }}</span></div>{% endif %}
+    <div class="paper-links">
+      {{ p.links }}
+      {% if p.bibtex %}<button class="boxed bib-toggle" type="button" aria-expanded="false" aria-controls="bib-{{ pid }}">BibTeX</button>{% endif %}
+    </div>
+    {% if p.bibtex %}
+    <div class="bib-panel" id="bib-{{ pid }}" hidden>
+      <pre><code>{{ p.bibtex | strip | escape }}</code></pre>
+      <button class="bib-copy" type="button">Copy</button>
+    </div>
+    {% endif %}
+  </div>
 </article>

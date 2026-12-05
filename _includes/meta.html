@@ -1,7 +1,7 @@
     <meta charset="utf-8" />
     <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
 
     {% if page.excerpt %}
     <meta name="description" content="{{ page.excerpt| strip_html }}" />
@@ -16,3 +16,13 @@
     <meta property="og:title" content="{{ page.title }}" />
     <meta property="twitter:title" content="{{ page.title }}" />
     {% endif %}
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e171d" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://{{ site.url }}{{ page.url }}">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:url" content="https://{{ site.url }}{{ page.url }}" />
+    {% unless page.title %}<meta property="og:title" content="{{ site.name }} · {{ site.description }}" />{% endunless %}
+    <meta property="og:image" content="https://{{ site.url }}/images/profile.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://{{ site.url }}/images/profile.png" />

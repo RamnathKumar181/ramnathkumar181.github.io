@@ -78,3 +78,5 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - serve.sh
+  - vendor

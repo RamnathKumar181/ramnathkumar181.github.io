@@ -1,0 +1,69 @@
+# Experience & education timeline shown on the home page (newest first).
+# Source: assets/Ramnath_CV.pdf. Set `current: true` to highlight an ongoing entry.
+
+- dates: Jun 2026 – Sep 2026
+  role: Student Researcher
+  org: Google Research
+  logo: /images/logos/google.svg
+  url: https://research.google
+  place: Mountain View, USA
+  people: "Mentors: Fei Wang and Inderjit S. Dhillon"
+
+- dates: Sep 2024 – Present
+  role: PhD in Computer Science
+  org: University of California, Los Angeles
+  logo: /images/logos/ucla.svg
+  logo_fill: true
+  url: https://www.cs.ucla.edu
+  place: Los Angeles, USA
+  people: "Advisor: Cho-Jui Hsieh"
+  current: true
+  education: true
+
+- dates: Jul 2022 – Aug 2024
+  role: Pre-Doctoral Researcher
+  org: Google DeepMind
+  logo: /images/logos/deepmind.svg
+  url: https://deepmind.google
+  place: Bengaluru, India
+  people: "Mentors: Prateek Jain and Inderjit S. Dhillon"
+
+- dates: Apr 2022 – Jul 2022
+  role: Research Associate
+  org: Google Research
+  logo: /images/logos/google.svg
+  url: https://research.google
+  place: Bengaluru, India
+  people: "Mentor: Dheeraj Nagaraj"
+
+- dates: Jul 2021 – Mar 2022
+  role: Consultant
+  org: Mila – Quebec AI Institute
+  logo: /images/logos/mila.png
+  url: https://mila.quebec/en/
+  place: Quebec, Canada
+  people: "Mentor: Yoshua Bengio"
+
+- dates: Jan 2021 – Jun 2021
+  role: Applied Scientist Intern
+  org: Amazon ML
+  logo: /images/logos/amazon.svg
+  url: https://www.amazon.science
+  place: Bengaluru, India
+  people: "Mentor: Gokul Swamy"
+
+- dates: May 2019 – Aug 2019
+  role: Research Intern
+  org: Kno.e.sis, Wright State University
+  logo: /images/logos/wright.svg
+  url: https://engineering-computer-science.wright.edu/lab/knoesis
+  place: Dayton, USA
+  people: "Mentors: Amit P. Sheth and Krishnaprasad Thirunarayan"
+
+- dates: Aug 2016 – Aug 2021
+  role: B.E. in Computer Science, MSc. in Economics
+  org: BITS Pilani, Hyderabad Campus
+  logo: /images/logos/bits.png
+  url: https://www.bits-pilani.ac.in/hyderabad/
+  place: Hyderabad, India
+  education: true

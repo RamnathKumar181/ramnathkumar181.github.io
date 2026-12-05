@@ -28,26 +28,31 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="bg-glow" aria-hidden="true"></div>
 
+    <div class="header-wrap">
+      <div class="shell">
+          <header class="site-header">
+            <a class="wordmark" href="{{ site.baseurl }}/">{{ site.name }}<span class="wordmark-dot">.</span></a>
+            <nav class="site-nav" aria-label="Main navigation">
+              <a href="{{ site.baseurl }}/" data-spy="about"{% if page.url == "/" %} aria-current="page"{% endif %}>About</a>
+              <a href="{{ site.baseurl }}/#experience" data-spy="experience">Experience</a>
+              <a href="{{ site.baseurl }}/publications/" data-spy="publications"{% if page.url contains "publications" %} aria-current="page"{% endif %}>Publications</a>
+              <a href="{{ site.baseurl }}/assets/{{ site.footer-links.cv }}.pdf" target="_blank" rel="noopener">CV <span class="arrow" aria-hidden="true">↗</span></a>
+              <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </nav>
+          </header>
+      </div>
+    </div>
+
     <div class="shell">
-      <header class="site-header">
-        <a class="wordmark" href="{{ site.baseurl }}/">{{ site.name }}<span class="wordmark-dot">.</span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-          <a href="{{ site.baseurl }}/"{% if page.url == "/" %} aria-current="page"{% endif %}>About</a>
-          <a href="{{ site.baseurl }}/publications/"{% if page.url contains "publications" %} aria-current="page"{% endif %}>Publications</a>
-          <a href="{{ site.baseurl }}/assets/{{ site.footer-links.cv }}.pdf" target="_blank" rel="noopener">CV <span class="arrow" aria-hidden="true">↗</span></a>
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
-          </button>
-        </nav>
-      </header>
 
       <main id="main" class="content" tabindex="-1">
         {{ content }}
       </main>
 
       <footer class="site-footer">
-        <div class="footer-icons">{% include social-icons.html %}</div>
         <p>© {{ site.time | date: "%Y" }} {{ site.name }} · Last updated {{ site.time | date: "%B %Y" }}</p>
       </footer>
     </div>
@@ -59,6 +64,27 @@
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+      // Frosted header once the page scrolls
+      var header = document.querySelector('.header-wrap');
+      var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      // Highlight the menu item for the section in view (home page only)
+      var spyLinks = document.querySelectorAll('.site-nav [data-spy]');
+      var spyTargets = ['about', 'publications', 'experience', 'honors']
+        .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      if (spyTargets.length && 'IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var key = e.target.id === 'honors' ? 'experience' : e.target.id;
+            spyLinks.forEach(function (a) {
+              if (a.getAttribute('data-spy') === key) a.setAttribute('aria-current', 'page');
+              else a.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        spyTargets.forEach(function (t) { spy.observe(t); });
+      }
       // Gentle fade-up for sections as they scroll into view
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var io = new IntersectionObserver(function (entries) {
@@ -66,6 +92,42 @@
         }, { rootMargin: '0px 0px -8% 0px' });
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('will-reveal'); io.observe(el); });
       }
+    </script>
+    <dialog class="lightbox" aria-label="Enlarged figure">
+      <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+      <img src="" alt="">
+    </dialog>
+    <script>
+      // BibTeX toggle + copy
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('.bib-toggle');
+        if (t) {
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          var open = panel.hidden;
+          panel.hidden = !open;
+          t.setAttribute('aria-expanded', String(open));
+          return;
+        }
+        var c = e.target.closest('.bib-copy');
+        if (c) {
+          var text = c.parentNode.querySelector('code').textContent;
+          var done = function () { c.textContent = 'Copied ✓'; setTimeout(function () { c.textContent = 'Copy'; }, 1600); };
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
+          else { var r = document.createRange(); r.selectNodeContents(c.parentNode.querySelector('code')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); done(); }
+          return;
+        }
+        // Figure lightbox
+        var z = e.target.closest('[data-zoom]');
+        var box = document.querySelector('.lightbox');
+        if (z && box.showModal) {
+          var img = box.querySelector('img');
+          img.src = z.getAttribute('data-zoom');
+          img.alt = z.querySelector('img').alt;
+          box.showModal();
+          return;
+        }
+        if (e.target === box) box.close();
+      });
     </script>
     {% include analytics.html %}
   </body>
