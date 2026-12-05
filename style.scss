@@ -513,11 +513,15 @@ img { max-width: 100%; }
 /* ------------------------------------------------------------------ */
 
 .timeline {
+  /* date column scales with the font, so dates never get clipped */
+  --tl-date: 10.5rem;
+  --tl-gap: 4.25rem;
+  --tl-axis: calc(var(--tl-date) + var(--tl-gap) / 2);
   position: relative;
   margin: 0; padding: 0; list-style: none;
   &::before {
     content: "";
-    position: absolute; top: .6rem; bottom: .6rem; left: 174px;
+    position: absolute; top: .6rem; bottom: .6rem; left: calc(var(--tl-axis) - 1px);
     width: 2px; border-radius: 2px;
     background: linear-gradient(var(--accent), var(--gold) 60%, var(--rule));
     opacity: .45;
@@ -528,14 +532,14 @@ img { max-width: 100%; }
 .timeline-item {
   position: relative;
   display: grid;
-  grid-template-columns: 142px minmax(0, 1fr);
-  gap: 4.25rem;
+  grid-template-columns: var(--tl-date) minmax(0, 1fr);
+  gap: var(--tl-gap);
   padding: .6rem 0 1.1rem;
   @include mobile { grid-template-columns: minmax(0, 1fr); gap: .1rem; padding-left: 3.4rem; }
 }
 
 .timeline-dot.has-logo {
-  left: 155px; top: .35rem;
+  left: calc(var(--tl-axis) - 20px); top: .35rem;
   width: 40px; height: 40px;
   display: flex; align-items: center; justify-content: center;
   background: #fff;
@@ -549,7 +553,7 @@ img { max-width: 100%; }
 .timeline-dot.logo-fill img { width: 29px; height: 29px; }
 .is-current .timeline-dot.has-logo { border: 2px solid var(--gold); background: #fff; }
 .timeline-dot {
-  position: absolute; left: 169px; top: 1.05rem;
+  position: absolute; left: calc(var(--tl-axis) - 6px); top: 1.05rem;
   width: 12px; height: 12px; border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--accent);
